@@ -57,6 +57,14 @@ On your next entry, GearScout chooses the assigned set for your current job, wai
 
 Each set can cover several zones. Assigning the same zone to another set for that job replaces the old assignment; other jobs keep their own sets for that duty. Glam collections cannot be assigned. Entry requests expire after three minutes if loading, combat or another action keeps equipment changes blocked.
 
+## AutoRetainer protection sync
+
+GearScout automatically adds the gear and target materia from all saved sets (including glam sets and other jobs) to AutoRetainer's default and custom inventory-cleanup protection lists. Existing saved sets are included when the integration first connects. Changes to a set are synced after saving, with a five-second check for AutoRetainer reloads, new plans and protection-list edits.
+
+When a piece or its last saved set is removed, GearScout removes only protection entries it originally added. Items still referenced by another set stay protected. Protections that already existed in AutoRetainer are treated as manual and retained. Relic weapons/tools, early upgrade stages, relic replicas and ultimate items are pinned permanently after being referenced by GearScout; deleting their sets does not unprotect them. Unknown item metadata prevents removal. Permanent pins and management history are stored locally and preserved across restarts.
+
+Expand **AutoRetainer protection** to see sync status, retry immediately, or pause syncing. Pausing keeps existing protections. AutoRetainer must be loaded and writable. Its current public protection IPC is read-only, so the integration checks the live configuration layout and uses AutoRetainer's own serializer/storage backend to save and verify changes. Unsupported layouts and failed saves are shown in the status and retried; GearScout does not edit the configuration file behind the running plugin.
+
 ## Features and scope
 
 - Import individual sets or multi-set sheets and choose between saved sets.

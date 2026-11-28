@@ -880,6 +880,7 @@ ZoneEquipChecks.Run(Check, Reject);
 CurrentGearChecks.Run(Check, Reject);
 PerformanceCacheChecks.Run(Check);
 TextImportChecks.Run(Check, Reject);
+ProtectionSyncChecks.Run(Check);
 
 if (args.Contains("--live"))
 {

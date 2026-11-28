@@ -3,6 +3,7 @@ using Dalamud.Game.Text.SeStringHandling;
 using Dalamud.Game.Text.SeStringHandling.Payloads;
 
 var name = "Skallic Amulet of Fending";
+ProtectionAdapterChecks.Run();
 var source = new SeString(new UIForegroundPayload(500), new UIGlowPayload(500), new TextPayload(name),
     UIForegroundPayload.UIForegroundOff, UIGlowPayload.UIGlowOff).Encode();
 var original = (byte[])source.Clone();
@@ -64,4 +65,5 @@ if (args.Length == 2 && args[0] == "--game-data")
         throw new Exception("Native melding action IDs are incorrect");
     Console.WriteLine("7 installed-game melding checks passed: materia lookup, accessory/armor rates, grade/retrieval rules, stat caps, advanced permission, socketless relic exclusion and native action IDs.");
     GameTextImportChecks.Run(game, meldData.Materia.Values);
+    ProtectionAdapterChecks.CheckGame(game);
 }

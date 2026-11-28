@@ -83,6 +83,7 @@ public sealed class Plugin : IDalamudPlugin
     internal GearCatalog Catalog { get; }
     internal ZoneCatalog Zones { get; }
     internal string ZoneEquipStatus => zoneEquip.Status;
+    internal AutoRetainerProtectionSync ProtectionSync { get; }
     internal MeldData MeldingData { get; }
     internal MeldGuide MeldingGuide { get; } = new();
     internal AutomaticMeldController AutoMelding { get; }
@@ -95,6 +96,8 @@ public sealed class Plugin : IDalamudPlugin
     {
         Config = PluginInterface.GetPluginConfig() as Configuration ?? new();
         Config.StorageSnapshots ??= [];
+        Config.AutoRetainerManagedProtection ??= [];
+        Config.AutoRetainerPermanentProtection ??= [];
         foreach (var set in Config.Sets) set.AutoEquipTerritories ??= [];
         // Loot always checks all saved jobs. Resaving also drops the obsolete job-scope setting.
         if (Config.Version < 3)
@@ -104,6 +107,7 @@ public sealed class Plugin : IDalamudPlugin
         }
         window = new MainWindow(this);
         Catalog = new GearCatalog(Data);
+        ProtectionSync = new AutoRetainerProtectionSync(this);
         Zones = new ZoneCatalog(Data);
         MeldingData = new MeldData(Data);
         AutoMelding = new AutomaticMeldController(this);
@@ -295,6 +299,7 @@ public sealed class Plugin : IDalamudPlugin
     {
         Catalog.Update();
         Zones.Update();
+        ProtectionSync.Update();
         // All configuration and game access stays on the framework thread.
         if (pendingImport is { IsCompleted: true })
         {
@@ -528,9 +533,12 @@ public sealed class Plugin : IDalamudPlugin
         SettingsRevision++;
         missingLootTargets = null;
         PluginInterface.SavePluginConfig(Config);
+        ProtectionSync.Request();
         storageSavePending = false;
     }
     internal void ReportError(string message) { Message = message; MessageIsError = true; }
+
+    internal void SaveProtectionState() => PluginInterface.SavePluginConfig(Config);
 
     public void Dispose()
     {
@@ -557,6 +565,7 @@ public sealed class Plugin : IDalamudPlugin
         windows.RemoveAllWindows();
         Catalog.Dispose();
         Zones.Dispose();
+        ProtectionSync.Dispose();
         lifetime.Cancel();
         // Observe a cancelled/faulted in-flight request without blocking the game thread.
         if (pendingImport != null)

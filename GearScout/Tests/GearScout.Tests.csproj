@@ -23,6 +23,7 @@
     <Compile Include="../OwnershipCache.cs" Link="OwnershipCache.cs" />
     <Compile Include="../SetMatchCache.cs" Link="SetMatchCache.cs" />
     <Compile Include="../TextGearImporter.cs" Link="TextGearImporter.cs" />
+    <Compile Include="../ProtectionSyncRules.cs" Link="ProtectionSyncRules.cs" />
     <None Include="fixtures/crafting.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="fixtures/bard.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

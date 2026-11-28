@@ -51,6 +51,15 @@ internal sealed class MainWindow : Window
             SaveSafely();
         }
         DrawStorage();
+        if (ImGui.CollapsingHeader("AutoRetainer protection"))
+        {
+            var sync = plugin.Config.SyncAutoRetainerProtection;
+            if (ImGui.Checkbox("Sync gear-set items and materia to AutoRetainer", ref sync))
+            { plugin.Config.SyncAutoRetainerProtection = sync; SaveSafely(); }
+            ImGui.TextWrapped(plugin.ProtectionSync.Status);
+            ImGui.TextWrapped("All saved jobs and glam sets are included. Only protections added by GearScout are removed when their last set is deleted. Relic and ultimate items remain permanently protected. Existing manual protections are retained.");
+            if (ImGui.SmallButton("Sync protection now")) plugin.ProtectionSync.Request();
+        }
         ImGui.Spacing();
         ImGui.SetNextItemWidth(-95);
         ImGui.InputTextWithHint("##link", "Paste an xivgear.app gear set or sheet link", ref link, 4096);
